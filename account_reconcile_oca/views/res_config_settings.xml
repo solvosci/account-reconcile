@@ -15,6 +15,13 @@
                 >
                     <field name="reconcile_aggregate" />
                 </setting>
+                <setting
+                    id="order_bank_statement_lines_by_date"
+                    title="Order Bank Statement Lines by Date"
+                    string="Order Bank Statement Lines by Date"
+                >
+                    <field name="order_bank_statement_lines_by_date" />
+                </setting>
             </block>
         </field>
     </record>

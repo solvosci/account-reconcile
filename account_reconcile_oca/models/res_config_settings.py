@@ -10,3 +10,7 @@ class ResConfigSettings(models.TransientModel):
     reconcile_aggregate = fields.Selection(
         related="company_id.reconcile_aggregate", readonly=False
     )
+
+    order_bank_statement_lines_by_date = fields.Boolean(
+        related="company_id.order_bank_statement_lines_by_date", readonly=False
+    )

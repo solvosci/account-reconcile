@@ -14,6 +14,12 @@ class ResCompany(models.Model):
         .selection
     )
 
+    order_bank_statement_lines_by_date = fields.Boolean(
+        string="Order Bank Statement Lines by Date",
+        help="If checked, the bank statement lines will be ordered by date in the "
+        "reconciliation view.",
+    )
+
     def _get_fiscalyear_lock_statement_lines_redirect_action(
         self, unreconciled_statement_lines
     ):

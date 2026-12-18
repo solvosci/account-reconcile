@@ -42,7 +42,12 @@ class AccountJournal(models.Model):
         """
         action = super().open_action()
         if action.get("xml_id") == "account.action_bank_statement_tree":
-            action = self.env["ir.actions.actions"]._for_xml_id(
-                "account_reconcile_oca.action_bank_statement_line_reconcile_all"
-            )
+            if self.env.company.order_bank_statement_lines_by_date:
+                action = self.env["ir.actions.actions"]._for_xml_id(
+                    "account_reconcile_oca.action_account_bank_statement_line_tree_order_date"
+                )
+            else:
+                action = self.env["ir.actions.actions"]._for_xml_id(
+                    "account_reconcile_oca.action_bank_statement_line_reconcile_all"
+                )
         return action
